@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Respray</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar" id="bar">
+    <button class="round" id="close" type="button" aria-label="Close respray panel">
+      <svg viewBox="0 0 17 17" aria-hidden="true"><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon back" id="back" type="button" aria-label="Back to respray" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+    </button>
+    <div class="title" id="title">
+      <button class="name" id="name" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">
+        <span id="name-text"></span>
+        <svg class="caret" viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.6l3 3 3-3"/></svg>
+      </button>
+      <input class="rename" id="rename" type="text" maxlength="80" aria-label="Respray name" autocomplete="off" spellcheck="false" hidden>
+    </div>
+    <div class="code-title" id="code-title" hidden>Code</div>
+    <button class="icon reload" id="reload" type="button" aria-label="Reload page">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 6.4A5.1 5.1 0 1 1 3.1 9.6"/><path d="M2.4 2.9v3.7h3.7"/></svg>
+    </button>
+  </header>
+
+  <nav class="menu" id="menu" role="menu" aria-label="Resprays for this site" hidden>
+    <div id="menu-list"></div>
+    <div class="sep" role="separator"></div>
+    <button class="item" type="button" role="menuitem" data-key="new">New Respray</button>
+    <button class="item" type="button" role="menuitem" data-key="rename">Rename</button>
+    <button class="item" type="button" role="menuitem" data-key="reset">Reset All Edits</button>
+    <button class="item danger" type="button" role="menuitem" data-key="delete" id="ask-delete">Delete Respray</button>
+    <div class="confirm" id="confirm" hidden>
+      <span>Delete this respray?</span>
+      <span class="confirm-btns">
+        <button class="small" type="button" id="confirm-no" data-key="confirm-no">Cancel</button>
+        <button class="small danger" type="button" id="confirm-yes" data-key="confirm-yes">Delete</button>
+      </span>
+    </div>
+  </nav>
+
+  <main class="view respray" id="view-respray">
+    <div class="stack" id="stack">
+      <div class="colour">
+        <div class="pad" id="pad">
+          <div class="inner" id="inner">
+            <div class="wheel" id="wheel" aria-hidden="true"></div>
+            <div class="dot big" id="dot-big" role="slider" tabindex="0" aria-label="Background colour. Arrow keys move it" title="Background"></div>
+            <div class="dot small" id="dot-small" role="slider" tabindex="0" aria-label="Highlight colour, for links, buttons and icons. Arrow keys move it" title="Highlights: links, coloured buttons and icons"></div>
+          </div>
+        </div>
+        <div class="key" id="key" aria-hidden="true">
+          <span data-dot="big"><i></i>Background</span>
+          <span data-dot="small"><i></i>Highlights</span>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button class="tool" id="invert" type="button" aria-pressed="false" aria-label="Swap light and dark" title="Swap light and dark">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 1.9a4.3 4.3 0 0 0-2.6 7.7c.4.3.6.8.6 1.3v.4h4v-.4c0-.5.2-1 .6-1.3A4.3 4.3 0 0 0 8 1.9z"/><path d="M6.3 13.3h3.4M6.8 14.8h2.4"/></svg>
+        </button>
+        <button class="tool" id="adv-toggle" type="button" aria-expanded="false" aria-controls="adv" aria-label="Contrast, brightness and saturation" title="Contrast, brightness and saturation">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2.5 3.5h11M2.5 8h11M2.5 12.5h11"/><circle cx="10.5" cy="3.5" r="1.7" class="knob"/><circle cx="5.5" cy="8" r="1.7" class="knob"/><circle cx="9.5" cy="12.5" r="1.7" class="knob"/></svg>
+        </button>
+        <button class="tool" id="reset-colour" type="button" disabled aria-label="Back to the site's own colours" title="Back to the site's own colours">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="M4.1 11.9L11.9 4.1"/></svg>
+        </button>
+      </div>
+
+      <section class="card adv" id="adv" aria-label="Advanced colour controls" hidden></section>
+
+      <div class="card fonts" id="fonts" role="group" aria-label="Font"></div>
+
+      <div class="pair">
+        <button class="pill" id="size" type="button" aria-label="Size, click for next, shift-click or right-click for previous"><span class="lbl">Size</span><span class="val" id="size-val" hidden></span></button>
+        <button class="pill" id="case" type="button" data-case="none" aria-label="Case, click for next, shift-click or right-click for previous"><span class="lbl">Case</span></button>
+      </div>
+
+      <button class="row dark-able" id="zap" type="button" aria-pressed="false">
+        <span>Zap</span>
+        <svg class="bolt" viewBox="0 0 12 15" aria-hidden="true" fill="currentColor"><path d="M7.6 .6L1.6 8.4h4.1L4.9 14.4 10.8 6.4H6.7z"/></svg>
+      </button>
+
+      <button class="row" id="code" type="button">
+        <span>Code</span>
+        <span class="braces" aria-hidden="true">{}</span>
+      </button>
+    </div>
+  </main>
+
+  <section class="view code" id="view-code" aria-label="Code" hidden>
+    <div class="tabs" role="tablist" aria-label="Code language">
+      <button class="tab" type="button" role="tab" id="tab-css" aria-selected="true" aria-controls="ed-css" data-tab="css">CSS</button>
+      <button class="tab" type="button" role="tab" id="tab-js" aria-selected="false" aria-controls="ed-js" data-tab="js">JavaScript<i class="dirty" id="js-dirty" hidden aria-label="unsaved"></i></button>
+    </div>
+
+    <div class="editor" id="ed-css" role="tabpanel" aria-labelledby="tab-css">
+      <div class="gutter" id="gut-css" aria-hidden="true"></div>
+      <textarea id="css" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Custom CSS"></textarea>
+    </div>
+    <div class="editor" id="ed-js" role="tabpanel" aria-labelledby="tab-js" hidden>
+      <div class="gutter" id="gut-js" aria-hidden="true"></div>
+      <textarea id="js" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Custom JavaScript"></textarea>
+    </div>
+
+    <div class="foot" id="foot-css">
+      <span class="hint">Applies as you type.</span>
+    </div>
+    <div class="foot" id="foot-js" hidden>
+      <span class="hint" id="js-hint">Runs on the next page load. Save with Cmd+S.</span>
+      <span class="foot-btns">
+        <button class="small" type="button" id="js-reload" disabled>Reload</button>
+        <button class="small primary" type="button" id="js-save">Save</button>
+      </span>
+    </div>
+
+    <div class="leave" id="leave" role="alertdialog" aria-label="Unsaved JavaScript" hidden>
+      <span>Unsaved JavaScript.</span>
+      <span class="leave-btns">
+        <button class="small" type="button" id="leave-keep">Keep editing</button>
+        <button class="small" type="button" id="leave-discard">Discard</button>
+        <button class="small primary" type="button" id="leave-save">Save</button>
+      </span>
+    </div>
+  </section>
+
+  <div class="notice" id="notice" role="alert" hidden></div>
+</div>
+<script src="../shared.js"></script>
+<script src="../style/style.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

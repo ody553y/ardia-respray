@@ -1,0 +1,11 @@
+{
+  "name": "respray-color-engine-build",
+  "private": true,
+  "description": "Builds plugin/ext/style/color-engine.js from Dark Reader's pinned source (MIT).",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

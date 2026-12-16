@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.cache/
+/backup-*/
+/dist/
+# Written by the tests; the readme's pictures are in docs/images.
+/docs/*.png

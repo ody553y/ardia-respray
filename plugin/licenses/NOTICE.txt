@@ -1,0 +1,9 @@
+Respray is under the MIT licence (respray-MIT.txt). It includes work by others:
+
+- Dark Reader 4.9.135, Copyright (c) Dark Reader Ltd., MIT licence (ext/style/color-engine.LICENSE.txt).
+  https://github.com/darkreader/darkreader
+  ext/style/color-engine.js and ext/style/color-proxy.js are built from it, with Respray's own colour mapping and patches.
+
+- Ardia 0.2.51, Copyright 2026 Mantra Patel, Apache License 2.0 (ardia-Apache-2.0.txt).
+  https://github.com/ardia-browser/ardia
+  src/ink.ts is a TypeScript version of the sidebar colour rule in crates/ardia-theme, rewritten and shortened for Respray.

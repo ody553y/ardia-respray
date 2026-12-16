@@ -1,0 +1,35 @@
+{
+  "manifest": 3,
+  "id": "respray",
+  "name": "Respray",
+  "version": "1.1.1",
+  "description": "Recolour a site, change its fonts, and zap the parts you never want to see again.",
+  "main": "src/main.ts",
+  "capabilities": {
+    "chrome": true,
+    "shortcuts": true,
+    "extensions": true,
+    "scripts": true,
+    "tabs": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "respray.open",
+        "title": "New Respray"
+      }
+    ],
+    "shortcuts": [
+      {
+        "command": "respray.open",
+        "keys": "mod-alt-z"
+      }
+    ],
+    "extensions": [
+      {
+        "name": "engine",
+        "path": "ext"
+      }
+    ]
+  }
+}
