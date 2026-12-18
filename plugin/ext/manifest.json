@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Respray",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Respray for Ardia. Installed and removed by the Respray plugin.",
   "background": {
     "service_worker": "background.js"

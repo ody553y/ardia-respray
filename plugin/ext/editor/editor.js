@@ -194,6 +194,12 @@
     $("case").dataset.case = shown("case");
     $("case").setAttribute("aria-label", `Case: ${shown("case")}. Click for next, shift-click or right-click for previous`);
     $("zap").setAttribute("aria-pressed", String(Boolean(S.zapping)));
+
+    // A respray that is switched off keeps everything but shows none of it; say so, or it looks like it was lost.
+    const off = b.enabled === false;
+    $("off").hidden = !off;
+    $("stack").classList.toggle("is-off", off);
+    $("turn-on").setAttribute("aria-label", `Turn on ${shown("name")}`);
   }
   function renderCode() {
     const b = S.respray;
@@ -329,6 +335,7 @@
 
   // ---- tools ----------------------------------------------------------------
   const nothingToReset = () => !shown("color") && !shown("invert") && shown("contrast") === 1 && shown("brightness") === 1 && shown("saturation") === 1;
+  $("turn-on").addEventListener("click", () => { if (S) run("toggle", { id: S.respray.id, enabled: true }); });
   $("invert").addEventListener("click", () => queue({ invert: !shown("invert") }));
   $("reset-colour").addEventListener("click", () => {
     if (nothingToReset()) return;

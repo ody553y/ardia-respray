@@ -271,6 +271,16 @@ try {
     await until2(async () => (await respray()).some((b) => b.enabled === false), "respray switched off");
     await tap(".menu-row .switch");
     await until2(async () => (await respray()).every((b) => b.enabled), "respray switched on");
+    // The respray on screen switched off: the panel says so and turns it back on in one click.
+    await tap('.menu-row:has(.pick[aria-checked="true"]) .switch');
+    await until2(async () => (await respray()).some((b) => b.enabled === false), "respray switched off again");
+    await key("Escape");
+    await until2(async () => ed.eval("!document.getElementById('off').hidden"), "the off notice shows");
+    assert.match(await ed.eval("document.getElementById('off').innerText"), /Switched off/);
+    await tap("#turn-on");
+    await until2(async () => (await respray()).every((b) => b.enabled), "Turn on switches it back on");
+    await until2(async () => ed.eval("document.getElementById('off').hidden"), "the off notice goes");
+    await tap("#name");
     await tap('[data-key="reset"]');
     await until2(async () => { const b = (await respray()).find((x) => x.name === "Dark Shop"); return b && !b.color && b.css === "" ; }, "reset all edits");
     await tap("#name");

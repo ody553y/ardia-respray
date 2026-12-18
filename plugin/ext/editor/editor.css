@@ -100,6 +100,8 @@ svg { display: block; flex: none; }
 .view { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 .view.respray { padding: 20px 20px 40px; }
 .stack { display: flex; flex-direction: column; gap: 17px; }
+.off { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -6px 0; padding: 6px 6px 6px 11px; border-radius: 10px; background: var(--bar); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.stack.is-off > :not(.off) { opacity: .45; }
 
 /* Colour pad: bevelled frame, dotted light well, two dots. */
 .pad {

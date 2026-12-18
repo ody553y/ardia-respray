@@ -31,7 +31,7 @@ It's for anyone who moved to Ardia and misses Arc's Boosts.
 
 You need Ardia 0.2.51 or later on a Mac. Respray hasn't been tried on Windows or Linux.
 
-1. Download `respray-1.1.1.zip` from [Releases](../../releases/latest) and unzip it. You get a folder called `respray`.
+1. Download the latest `respray` zip from [Releases](../../releases/latest) and unzip it. You get a folder called `respray`.
 2. In Ardia, open **Settings › Plugins**, click **Show in Finder**, and put the `respray` folder there.
 3. Back in **Settings › Plugins**, switch Respray on and approve what it asks for.
 
