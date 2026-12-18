@@ -61,6 +61,13 @@ const PATCHES = {
         ['export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreInlineSelectors: string[], ignoreImageSelectors: string[]): void {\n',
             "export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreInlineSelectors: string[], ignoreImageSelectors: string[]): void {\n    if (element.closest('[data-respray-ui]')) {\n        return;\n    }\n"],
     ],
+    'src/inject/dynamic-theme/watch/style-position.ts': [
+        // Respray starts the engine with immediateModify, so "DOM ready" can come before <body> exists (a fast reload reads the
+        // saved respray before the body is parsed). Reading body.children then threw and stopped the engine halfway: style sheets
+        // were recoloured, inline colours never were. Without a body, the scan waits for it (unless the engine stopped meanwhile).
+        ['        forEach(document.body.children, (el) => {\n            if (el.shadowRoot && !observedRoots.has(el)) {\n                subscribeForShadowRootChanges(el);\n                deepObserve(el.shadowRoot);\n            }\n        });\n',
+            "        const scanBody = () => forEach(document.body?.children ?? [], (el) => {\n            if (el.shadowRoot && !observedRoots.has(el)) {\n                subscribeForShadowRootChanges(el);\n                deepObserve(el.shadowRoot);\n            }\n        });\n        if (document.body) {\n            scanBody();\n        } else {\n            document.addEventListener('DOMContentLoaded', () => observers.length > 0 && scanBody(), {once: true});\n        }\n"],
+    ],
 };
 
 const srcRoot = SRC;

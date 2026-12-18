@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
-const quick = ["plugin.test.mjs", "base.test.mjs", "saving.test.mjs", "faults.test.mjs", "e2e.test.mjs", "flash.test.mjs", "tone.test.mjs", "backdrop.test.mjs", "button.test.mjs"];
+const quick = ["plugin.test.mjs", "base.test.mjs", "saving.test.mjs", "faults.test.mjs", "e2e.test.mjs", "flash.test.mjs", "tone.test.mjs", "backdrop.test.mjs", "late-body.test.mjs", "button.test.mjs"];
 const more = ["awake.test.mjs", "editor.test.mjs", "style.test.mjs", "style-flash.mjs", "style-zoom.mjs", "zap.test.mjs"];
 let failed = 0;
 const step = (name, command, args, env = {}) => {

@@ -2,7 +2,7 @@
   "manifest": 3,
   "id": "respray",
   "name": "Respray",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Recolour a site, change its fonts, and zap the parts you never want to see again.",
   "main": "src/main.ts",
   "capabilities": {

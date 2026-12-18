@@ -150,6 +150,7 @@
   let want = null;        // the last settings asked for, or null for "restore the page"
   let applied = null;     // the settings the engine is applying right now (a key), or null when it is not applying anything
   let loading = null;     // the engine-load promise while the engine is being fetched
+  let retrying = false;   // a failed engine pass waits for the parsed page to try again
   const fallbackOff = () => { document.querySelector(`style[${UI}="${FALLBACK}"]`)?.remove(); };
   const fallbackOn = (s) => {
     let el = document.querySelector(`style[${UI}="${FALLBACK}"]`);
@@ -186,11 +187,24 @@
       return Promise.resolve();
     }
     applied = key;
-    const job = eng.apply({
-      palette: asked.color ? palette(asked.color) : null,
-      invert: asked.invert, contrast: asked.contrast, brightness: asked.brightness, saturation: asked.saturation,
-      dark: color.dark, onTone: (dark) => { if (dark !== color.dark) { color.dark = dark; color.onTone?.(dark); } },
-    });
+    let job;
+    try {
+      job = eng.apply({
+        palette: asked.color ? palette(asked.color) : null,
+        invert: asked.invert, contrast: asked.contrast, brightness: asked.brightness, saturation: asked.saturation,
+        dark: color.dark, onTone: (dark) => { if (dark !== color.dark) { color.dark = dark; color.onTone?.(dark); } },
+      });
+    } catch (error) {
+      // The engine stopped halfway. Half a recoloured page is worse than none: undo it, and try once more when the page is parsed.
+      console.warn("Respray: the colour engine failed", error);
+      applied = null;
+      try { eng.remove(); } catch {}
+      if (document.readyState === "loading" && !retrying) {
+        retrying = true;
+        addEventListener("DOMContentLoaded", () => { retrying = false; sync(); }, { once: true });
+      } else if (!retrying) fallbackOff();
+      return Promise.resolve();
+    }
     return Promise.resolve(job).then(() => { if (want === asked) fallbackOff(); });
   };
   const load = () => {

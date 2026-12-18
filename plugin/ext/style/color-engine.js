@@ -6169,12 +6169,17 @@
     document.addEventListener("__darkreader__isDefined", handleIsDefined);
     collectUndefinedElements(document);
     addDOMReadyListener(() => {
-      forEach(document.body.children, (el) => {
+      const scanBody = () => forEach(document.body?.children ?? [], (el) => {
         if (el.shadowRoot && !observedRoots.has(el)) {
           subscribeForShadowRootChanges(el);
           deepObserve(el.shadowRoot);
         }
       });
+      if (document.body) {
+        scanBody();
+      } else {
+        document.addEventListener("DOMContentLoaded", () => observers.length > 0 && scanBody(), { once: true });
+      }
     });
   }
   function resetObservers() {
